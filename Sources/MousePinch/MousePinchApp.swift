@@ -15,15 +15,31 @@ final class MousePinchDelegate: NSObject,
     func applicationDidFinishLaunching(
         _ notification: Notification
     ) {
-        mouseMonitor.start()
         NSApp.setActivationPolicy(.accessory)
 
         GestureSettings.registerDefaults()
-        startGestures()
+
+        if !CGPreflightPostEventAccess() {
+            _ = CGRequestPostEventAccess()
+        }
+
+        mouseMonitor.onRefresh = { [weak self] status in
+            guard let status = status else {
+                return
+            }
+
+            if status.isConnected {
+                self?.startGestures()
+            } else {
+                self?.stopGestures()
+            }
+        }
+
+        mouseMonitor.start()
     }
 
     func startGestures() {
-        guard !started else {
+        guard CGPreflightPostEventAccess() else {
             return
         }
 
@@ -110,15 +126,6 @@ struct MousePinchApp: App {
 
                 Divider()
 
-                if appDelegate.started {
-                    Button("Pause MousePinch") {
-                        appDelegate.stopGestures()
-                    }
-                } else {
-                    Button("Start MousePinch") {
-                        appDelegate.startGestures()
-                    }
-                }
 
                 Button("Quit MousePinch") {
                     NSApp.terminate(nil)

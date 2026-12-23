@@ -12,6 +12,7 @@ final class MouseMonitor: ObservableObject {
     @Published private(set) var status: MouseStatus?
 
     private var timer: Timer?
+    var onRefresh: ((MouseStatus?) -> Void)?
 
     private let appleVendorID = 0x004C
 
@@ -51,6 +52,8 @@ final class MouseMonitor: ObservableObject {
         if status != newStatus {
             status = newStatus
         }
+
+        onRefresh?(newStatus)
     }
 
     private func readStatus() -> MouseStatus? {
