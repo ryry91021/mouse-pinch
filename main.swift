@@ -212,10 +212,13 @@ final class PinchRecognizer {
         previousDistance = nil
         fingerIDs.removeAll()
     }
+
+    
 }
 
 
 let pinchRecognizer = PinchRecognizer()
+let doubleTapRecognizer = DoubleTapRecognizer()
 
 let onTouch: TouchCallback = {
     device, touches, count, timestamp, frame in
@@ -240,6 +243,10 @@ let onTouch: TouchCallback = {
     }
 
     pinchRecognizer.update(contacts)
+    doubleTapRecognizer.update(
+        contacts,
+        timestamp: timestamp
+    )
 }
 
 typealias RegisterCallback = @convention(c) (
