@@ -14,6 +14,8 @@ Apple Magic Mouse with pinch-to-zoom and middle-click gestures.
 
 Built with Swift, SwiftUI, CoreGraphics, and IOKit.
 
+**[Download MousePinch](https://github.com/ryry91021/mouse-pinch/releases/latest)**
+
 ## Features
 
 - Two-finger pinch-to-zoom
