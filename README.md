@@ -1,4 +1,11 @@
-# MousePinch
+<div align="center">
+  <img src="assets/banner.png" alt="MousePinch" width="100%">
+</div>
+[![Release](https://img.shields.io/github/v/release/ryry91021/mouse-pinch)](https://github.com/ryry91021/mouse-pinch/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ryry91021/mouse-pinch/total)](https://github.com/ryry91021/mouse-pinch/releases)
+![macOS](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
+![Architecture](https://img.shields.io/badge/architecture-arm64-blue)
+![Swift](https://img.shields.io/badge/Swift-5.9%2B-orange?logo=swift)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A free, native macOS menu bar application that extends the
