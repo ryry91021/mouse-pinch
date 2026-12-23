@@ -1,6 +1,7 @@
 <div align="center">
   <img src="assets/banner.png" alt="MousePinch" width="100%">
 </div>
+
 [![Release](https://img.shields.io/github/v/release/ryry91021/mouse-pinch)](https://github.com/ryry91021/mouse-pinch/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ryry91021/mouse-pinch/total)](https://github.com/ryry91021/mouse-pinch/releases)
 ![macOS](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
