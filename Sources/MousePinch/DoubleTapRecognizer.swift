@@ -127,4 +127,9 @@ final class DoubleTapRecognizer {
         previousTap = nil
         ignoreUntilRelease = true
     }
+    func reset() {
+        currentTap = nil
+        previousTap = nil
+        ignoreUntilRelease = false
+    }
 }

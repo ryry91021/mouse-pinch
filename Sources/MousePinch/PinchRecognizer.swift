@@ -8,9 +8,8 @@ final class PinchRecognizer {
     private var location: CGPoint?
 
     private let activationThreshold = 0.03
-    private let sensitivity = 1.5
 
-    func update(_ contacts: [TouchContact]) {
+    func update(_ contacts: [TouchContact], sensitivity: Double) {
         guard contacts.count == 2 else {
             reset()
             return

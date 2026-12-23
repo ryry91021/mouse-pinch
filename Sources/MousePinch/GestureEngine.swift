@@ -38,11 +38,30 @@ let onTouch: TouchCallback = {
         }
     }
 
-    // Pass active contacts to the gesture recognition engines
-    pinchRecognizer.update(contacts)
+    let defaults = UserDefaults.standard
 
-    doubleTapRecognizer.update(
-        contacts,
-        timestamp: timestamp
+    let sensitivity = defaults.double(
+        forKey: GestureSettings.sensitivity
     )
+
+    if defaults.bool(forKey: GestureSettings.pinchEnabled) {
+        pinchRecognizer.update(
+            contacts,
+            sensitivity: sensitivity
+        )
+    } else {
+        pinchRecognizer.update(
+            [],
+            sensitivity: sensitivity
+        )
+    }
+
+    if defaults.bool(forKey: GestureSettings.doubleTapEnabled) {
+        doubleTapRecognizer.update(
+            contacts,
+            timestamp: timestamp
+        )
+    } else {
+        doubleTapRecognizer.reset()
+    }
 }

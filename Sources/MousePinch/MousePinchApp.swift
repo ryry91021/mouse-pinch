@@ -10,11 +10,13 @@ final class MousePinchDelegate: NSObject,
 
     @Published private(set) var started = false
 
+
     func applicationDidFinishLaunching(
         _ notification: Notification
     ) {
         NSApp.setActivationPolicy(.accessory)
 
+        GestureSettings.registerDefaults()
         startGestures()
     }
 
@@ -28,13 +30,24 @@ final class MousePinchDelegate: NSObject,
             return
         }
 
-        let listener = MultitouchListener()
+        let listener = self.listener ?? MultitouchListener()
 
         self.listener = listener
 
-        listener.start(callback: onTouch)
+        started = listener.start(callback: onTouch)
+    }
+        func stopGestures() {
+        guard let listener = listener else {
+            return
+        }
 
-        started = true
+        if listener.stop() {
+            started = false
+        }
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        stopGestures()
     }
 }
 
@@ -44,24 +57,69 @@ struct MousePinchApp: App {
     @NSApplicationDelegateAdaptor(MousePinchDelegate.self)
     private var appDelegate: MousePinchDelegate
 
+    @AppStorage(GestureSettings.pinchEnabled)
+    private var pinchEnabled = true
+
+    @AppStorage(GestureSettings.doubleTapEnabled)
+    private var doubleTapEnabled = true
+
+    @AppStorage(GestureSettings.sensitivity)
+    private var sensitivity = 1.5
+
     var body: some Scene {
         MenuBarExtra(
             "MousePinch",
             systemImage: "computermouse"
         ) {
-            if appDelegate.started {
-                Text("Gesture listener initialized")
-            } else {
-                Button("Authorize and Start") {
-                    appDelegate.startGestures()
+            VStack(alignment: .leading, spacing: 12) {
+
+                Text("MousePinch")
+                    .font(.headline)
+
+                Toggle(
+                    "Pinch-to-zoom",
+                    isOn: $pinchEnabled
+                )
+
+                HStack {
+                    Text("Sensitivity")
+                    Spacer()
+                    Text("\(sensitivity, specifier: "%.1f")×")
+                }
+
+                Slider(
+                    value: $sensitivity,
+                    in: 0.5...3.0,
+                    step: 0.1
+                )
+                .disabled(!pinchEnabled)
+
+                Divider()
+
+                Toggle(
+                    "Double-tap middle-click",
+                    isOn: $doubleTapEnabled
+                )
+
+                Divider()
+
+                if appDelegate.started {
+                    Button("Pause MousePinch") {
+                        appDelegate.stopGestures()
+                    }
+                } else {
+                    Button("Start MousePinch") {
+                        appDelegate.startGestures()
+                    }
+                }
+
+                Button("Quit MousePinch") {
+                    NSApp.terminate(nil)
                 }
             }
-
-            Divider()
-
-            Button("Quit MousePinch") {
-                NSApp.terminate(nil)
-            }
+            .padding(16)
+            .frame(width: 270)
         }
+        .menuBarExtraStyle(.window)
     }
 }
