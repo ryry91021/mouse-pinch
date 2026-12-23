@@ -120,29 +120,7 @@ final class DoubleTapRecognizer {
         print("Single tap detected")
     }
 
-    private func postMiddleClick() {
-        guard let location = CGEvent(source: nil)?.location else {
-            return
-        }
-
-        guard let down = CGEvent(
-            mouseEventSource: nil,
-            mouseType: .otherMouseDown,
-            mouseCursorPosition: location,
-            mouseButton: .center
-        ),
-        let up = CGEvent(
-            mouseEventSource: nil,
-            mouseType: .otherMouseUp,
-            mouseCursorPosition: location,
-            mouseButton: .center
-        ) else {
-            return
-        }
-
-        down.post(tap: .cgSessionEventTap)
-        up.post(tap: .cgSessionEventTap)
-    }
+    
 
     private func cancel() {
         currentTap = nil

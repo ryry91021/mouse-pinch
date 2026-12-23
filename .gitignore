@@ -2,3 +2,4 @@ mouse-pinch
 zoom-test
 .DS_Store
 .build/
+.vscode/
