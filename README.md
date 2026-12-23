@@ -1,4 +1,5 @@
 # MousePinch
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A free, native macOS menu bar application that extends the
 Apple Magic Mouse with pinch-to-zoom and middle-click gestures.
