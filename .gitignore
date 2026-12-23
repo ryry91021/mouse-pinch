@@ -3,3 +3,5 @@ zoom-test
 .DS_Store
 .build/
 .vscode/
+
+dist/
