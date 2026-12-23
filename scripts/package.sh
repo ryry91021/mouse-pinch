@@ -13,10 +13,14 @@ BIN_DIR="$(swift build -c release --show-bin-path)"
 
 # Create the application directory structure
 mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/Resources"
 
 # Copy the executable and application metadata
 cp "$BIN_DIR/mouse-pinch" "$APP/Contents/MacOS/MousePinch"
 cp packaging/Info.plist "$APP/Contents/Info.plist"
+# Copy the application icon
+cp packaging/MousePinch.icns \
+    "$APP/Contents/Resources/MousePinch.icns"
 
 VERSION="${1:-0.1.0}"
 BUILD_NUMBER="${GITHUB_RUN_NUMBER:-1}"
