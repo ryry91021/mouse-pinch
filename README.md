@@ -101,7 +101,7 @@ Future macOS updates may affect functionality.
 ### Build and Run
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/mouse-pinch.git
+git clone https://github.com/ryry91021/mouse-pinch.git
 cd mouse-pinch
 swift build
 swift run mouse-pinch
@@ -129,7 +129,6 @@ distribution.
 ## Roadmap
 
 - [ ] Launch at login
-- [ ] Custom application icon
 - [ ] Additional configurable gestures
 - [ ] Gesture recognition unit tests
 - [ ] Expanded macOS and hardware compatibility
